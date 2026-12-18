@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seven Wonders | World Explorer</title>
+  <link rel="stylesheet" href="style2.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="logo" href="#" data-page="home">SEVEN <span>WONDERS</span></a>
+  <button class="menu-toggle" id="menuToggle">☰</button>
+  <nav id="navigation">
+    <button data-page="home" class="active">Home</button>
+    <button data-page="destinations">Destinations</button>
+    <button data-page="explorer">3D Explorer</button>
+    <button data-page="gallery">Gallery</button>
+    <button data-page="maps">Maps</button>
+    <button data-page="planner">Travel Planner</button>
+    <button data-page="tools">Weather & Time</button>
+  </nav>
+</header>
+
+<main>
+  <section id="home" class="page active-page">
+    <div class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">EXPLORE THE WORLD'S GREATEST TREASURES</p>
+        <h1>Discover the<br><span>Seven Wonders</span></h1>
+        <p>Explore remarkable places, ancient history and unforgettable destinations.</p>
+        <button class="gold-btn" data-page="destinations">Explore Destinations</button>
+      </div>
+    </div>
+
+    <div class="section-wrap">
+      <div class="section-heading">
+        <p class="eyebrow">THE WORLD AWAITS</p>
+        <h2>Explore the Wonders</h2>
+      </div>
+      <div id="homeCards" class="destination-grid"></div>
+    </div>
+  </section>
+
+  <section id="destinations" class="page section-wrap">
+    <div class="section-heading">
+      <p class="eyebrow">YOUR NEXT ADVENTURE</p>
+      <h2>World Destinations</h2>
+      <p>Discover the stories behind these iconic landmarks.</p>
+    </div>
+    <input id="destinationSearch" class="search-box" placeholder="Search a wonder or country...">
+    <div id="destinationCards" class="destination-grid"></div>
+  </section>
+
+  <section id="explorer" class="page section-wrap">
+    <div class="section-heading">
+      <p class="eyebrow">INTERACTIVE EXPERIENCE</p>
+      <h2>3D Landmark Explorer</h2>
+      <p>Select a landmark, rotate it and explore its structure.</p>
+    </div>
+
+    <div class="model-layout">
+      <aside class="model-list" id="modelButtons">
+        <button class="model-choice selected" data-model="christ">Christ the Redeemer</button>
+        <button class="model-choice" data-model="wall">Great Wall of China</button>
+        <button class="model-choice" data-model="petra">Petra</button>
+        <button class="model-choice" data-model="machu">Machu Picchu</button>
+        <button class="model-choice" data-model="colosseum">Colosseum</button>
+        <button class="model-choice" data-model="chichen">Chichen Itza</button>
+        <button class="model-choice" data-model="taj">Taj Mahal</button>
+      </aside>
+
+      <div class="viewer-column">
+        <div id="threeViewer">
+          <div id="viewerLoading">Loading 3D Explorer...</div>
+        </div>
+        <div class="viewer-controls">
+          <button id="rotationButton" class="gold-btn">Ⅱ Pause Rotation</button>
+          <button id="resetView" class="outline-btn">Reset View</button>
+        </div>
+        <h3 id="modelLabel">Christ the Redeemer</h3>
+        <p id="modelDescription">The famous statue overlooking Rio de Janeiro, Brazil.</p>
+        <p class="viewer-tip">Drag to rotate · Scroll to zoom · Use the buttons to control rotation</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery" class="page section-wrap">
+    <div class="section-heading">
+      <p class="eyebrow">VISUAL JOURNEY</p>
+      <h2>Travel Gallery</h2>
+      <p>Explore photographs from all seven wonders.</p>
+    </div>
+
+    <div id="galleryFilters" class="filter-row">
+      <button class="filter-btn selected" data-filter="all">All Photos</button>
+      <button class="filter-btn" data-filter="christ">Christ the Redeemer</button>
+      <button class="filter-btn" data-filter="wall">Great Wall</button>
+      <button class="filter-btn" data-filter="petra">Petra</button>
+      <button class="filter-btn" data-filter="machu">Machu Picchu</button>
+      <button class="filter-btn" data-filter="taj">Taj Mahal</button>
+      <button class="filter-btn" data-filter="chichen">Chichen Itza</button>
+      <button class="filter-btn" data-filter="colosseum">Colosseum</button>
+    </div>
+
+    <div id="galleryGrid" class="gallery-grid"></div>
+  </section>
+
+  <section id="maps" class="page section-wrap">
+    <div class="section-heading">
+      <p class="eyebrow">FIND YOUR WAY</p>
+      <h2>Explore on the Map</h2>
+      <p>Choose a wonder to view its location.</p>
+    </div>
+    <select id="mapSelect" class="control-select"></select>
+    <iframe id="mapFrame" class="map-frame" loading="lazy" allowfullscreen></iframe>
+  </section>
+
+  <section id="planner" class="page section-wrap">
+    <div class="section-heading">
+      <p class="eyebrow">PLAN YOUR JOURNEY</p>
+      <h2>Travel Planner</h2>
+      <p>Create a simple travel itinerary for your chosen destination.</p>
+    </div>
+
+    <div class="tool-card planner-card">
+      <label for="travellerName">Your name</label>
+      <input id="travellerName" placeholder="Enter your name">
+
+      <label for="travelDestination">Destination</label>
+      <select id="travelDestination"></select>
+
+      <label for="travelDate">Travel date</label>
+      <input id="travelDate" type="date">
+
+      <label for="travelDays">Number of days</label>
+      <input id="travelDays" type="number" min="1" max="30" value="3">
+
+      <button id="generatePlan" class="gold-btn">Create My Plan</button>
+      <div id="planOutput" class="result-box">Your itinerary will appear here.</div>
+    </div>
+  </section>
+
+  <section id="tools" class="page section-wrap">
+    <div class="section-heading">
+      <p class="eyebrow">USEFUL TRAVEL TOOLS</p>
+      <h2>Weather & World Time</h2>
+      <p>Check conditions and compare local times before your journey.</p>
+    </div>
+
+    <div class="tools-grid">
+      <div class="tool-card">
+        <h3>Weather Explorer</h3>
+        <p class="muted">Search for weather in cities around the world.</p>
+
+        <label for="weatherCity">Choose a city or enter a city name</label>
+        <div class="inline-controls">
+          <input id="weatherCity" list="citySuggestions" placeholder="e.g. Cairo">
+          <datalist id="citySuggestions">
+            <option value="Cairo"></option>
+            <option value="Rio de Janeiro"></option>
+            <option value="Beijing"></option>
+            <option value="Agra"></option>
+            <option value="Cusco"></option>
+            <option value="Rome"></option>
+            <option value="Petra"></option>
+            <option value="Sivakasi"></option>
+            <option value="London"></option>
+            <option value="Tokyo"></option>
+          </datalist>
+          <button id="checkWeather" class="gold-btn">Search</button>
+        </div>
+
+        <div class="inline-controls">
+          <label for="temperatureUnit">Temperature unit</label>
+          <select id="temperatureUnit" class="control-select">
+            <option value="celsius">Celsius (°C)</option>
+            <option value="fahrenheit">Fahrenheit (°F)</option>
+          </select>
+        </div>
+
+        <button id="useMyLocation" class="outline-btn">Use My Location</button>
+        <div id="weatherResult" class="result-box">Enter a city to view its weather.</div>
+      </div>
+
+      <div class="tool-card">
+        <h3>World Clock</h3>
+        <p class="muted">Add cities and compare their local times.</p>
+
+        <label for="clockCity">Add a city</label>
+        <div class="inline-controls">
+          <select id="clockCity" class="control-select">
+            <option value="Asia/Kolkata|Sivakasi, India">Sivakasi, India</option>
+            <option value="America/Sao_Paulo|Rio de Janeiro, Brazil">Rio de Janeiro, Brazil</option>
+            <option value="Africa/Cairo|Cairo, Egypt">Cairo, Egypt</option>
+            <option value="Asia/Shanghai|Beijing, China">Beijing, China</option>
+            <option value="America/Lima|Lima, Peru">Lima, Peru</option>
+            <option value="Europe/Rome|Rome, Italy">Rome, Italy</option>
+            <option value="Europe/London|London, UK">London, UK</option>
+            <option value="Asia/Tokyo|Tokyo, Japan">Tokyo, Japan</option>
+            <option value="America/New_York|New York, USA">New York, USA</option>
+            <option value="Asia/Dubai|Dubai, UAE">Dubai, UAE</option>
+          </select>
+          <button id="addClock" class="gold-btn">Add Clock</button>
+        </div>
+
+        <label for="timeFormat">Time format</label>
+        <select id="timeFormat" class="control-select">
+          <option value="12">12-hour format</option>
+          <option value="24">24-hour format</option>
+        </select>
+
+        <div id="clockGrid" class="clock-grid"></div>
+      </div>
+
+      <div class="tool-card">
+        <h3>Currency Converter</h3>
+        <p class="muted">Check an estimated exchange conversion.</p>
+
+        <label for="amount">Amount</label>
+        <input id="amount" type="number" min="0" value="100">
+
+        <div class="currency-row">
+          <select id="fromCurrency" class="control-select">
+            <option>INR</option><option>USD</option><option>EUR</option>
+            <option>GBP</option><option>BRL</option><option>CNY</option>
+            <option>EGP</option><option>JPY</option>
+          </select>
+          <span>to</span>
+          <select id="toCurrency" class="control-select">
+            <option>USD</option><option>INR</option><option>EUR</option>
+            <option>GBP</option><option>BRL</option><option>CNY</option>
+            <option>EGP</option><option>JPY</option>
+          </select>
+        </div>
+
+        <button id="convertCurrency" class="gold-btn">Convert Currency</button>
+        <div id="currencyResult" class="result-box">Your conversion will appear here.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="lightbox" class="lightbox">
+  <button id="closeLightbox" class="lightbox-close">×</button>
+  <button id="previousPhoto" class="lightbox-arrow">‹</button>
+  <img id="lightboxImage" alt="Gallery photograph">
+  <button id="nextPhoto" class="lightbox-arrow">›</button>
+  <p id="lightboxCaption"></p>
+</div>
+
+<footer>
+  <p>SEVEN WONDERS <span>WORLD EXPLORER</span></p>
+  <small>Discover history. Explore the world.</small>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+<script src="script2.js"></script>
+</body>
+</html>
